@@ -54,7 +54,7 @@ class BaseModuleService:
             if not str(values.get(field) or "").strip()
         ]
         if missing:
-            return None, missing
+            return None, [f"缺少必填字段：{'、'.join(missing)}"]
         rows = store.rows(self.MODULE)
         entry = {"id": max((int(row.get("id", 0)) for row in rows), default=0) + 1}
         entry.update({field: values.get(field) for field in self.LIST_FIELDS})
@@ -63,6 +63,10 @@ class BaseModuleService:
         entry["abnormal"] = False
         rows.append(entry)
         return entry, []
+
+    def create_message(self, entry: dict[str, Any]) -> str:
+        """登记成功后的回执消息：子类可补充业务回执编号。"""
+        return f"{self.ENTITY}已登记"
 
     def run_action(self, entry_id: int, action: str) -> tuple[dict[str, Any] | None, str]:
         with store.edit(self.MODULE):

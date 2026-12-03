@@ -1,4 +1,46 @@
 /** 海洋监测数据看板、赤潮预警、站点地图等前端组件的类型定义 */
+
+/** 业务模块元配置：工作台按此渲染字段、状态与动作 */
+export type ModuleMeta = {
+  key: string
+  name: string
+  entity: string
+  desc: string
+  fields: string[]
+  statuses: string[]
+  actions: string[]
+  hold: unknown
+  actionTargets: Record<string, string>
+  metrics: string[]
+}
+
+/** 业务记录行：除模块字段外还可能带 _link_ 开头的跨模块标记 */
+export type EntryRow = {
+  id: number | string
+  status?: string
+  pending?: boolean
+  abnormal?: boolean
+  [key: string]: unknown
+}
+
+export type PageResult = {
+  items: EntryRow[]
+  total: number
+  page: number
+  size: number
+}
+
+export type ActionResult = {
+  ok: boolean
+  message: string
+  entry?: EntryRow | null
+}
+
+export type OverviewResult = {
+  cards: { label: string; value: number }[]
+  modules: { name: string; created: number; pending: number; abnormal: number }[]
+}
+
 export type DashboardData = {
   system: string
   version: string
